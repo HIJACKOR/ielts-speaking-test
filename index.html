@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Speaking Mock Test System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a2a6c;
+            --secondary: #b21f1f;
+            --accent: #4CAF50;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--primary));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+        }
+        
+        header p {
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-lg {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+        }
+        
+        .btn-success {
+            background: linear-gradient(45deg, var(--success), #2E7D32);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(45deg, var(--warning), #e0a800);
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn-group .btn {
+            flex: 1;
+        }
+        
+        .status-bar {
+            background-color: #edf2f7;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        
+        .question-box {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 6px solid var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .question-box h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            resize: vertical;
+        }
+        
+        .completion {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .completion h2 {
+            color: var(--success);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .completion p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .control-btn {
+            padding: 10px 18px;
+            background: #e9ecef;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .control-btn:hover {
+            background: #dee2e6;
+        }
+        
+        .timer {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.4s ease;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 90%;
+            width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .topic-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .topic-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .topic-card ul {
+            padding-left: 20px;
+        }
+        
+        .topic-card li {
+            margin-bottom: 8px;
+        }
+        
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .btn {
+                padding: 14px;
+                font-size: 1rem;
+            }
+            
+            .btn-lg {
+                padding: 16px;
+                font-size: 1.1rem;
+            }
+            
+            .question-box {
+                padding: 20px;
+                font-size: 1rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>IELTS Speaking Mock Test System</h1>
+            <p>Simulate the real IELTS speaking test environment, practice anytime, anywhere</p>
+        </header>
+        
+        <div id="welcome-screen" class="card">
+            <h2>Welcome to IELTS Speaking Mock Test</h2>
+            <p>This system simulates the real IELTS speaking test environment, including three parts:</p>
+            <ul style="margin: 15px 0 15px 20px;">
+                <li>Part 1: Introduction and Interview (4-5 minutes)</li>
+                <li>Part 2: Individual Long Turn (3-4 minutes)</li>
+                <li>Part 3: Two-way Discussion (4-5 minutes)</li>
+            </ul>
+            <p>Questions are randomly selected from the question bank. Time statistics will be shown after completion.</p>
+            
+            <div class="controls">
+                <button id="view-topics-btn" class="control-btn">View Question Bank</button>
+                <button id="view-stats-btn" class="control-btn">History Records</button>
+            </div>
+            
+            <button id="start-exam-btn" class="btn btn-lg btn-block">Start New Test</button>
+        </div>
+        
+        <div id="exam-interface" class="hidden">
+            <div class="card">
+                <div class="controls">
+                    <button id="speak-btn" class="control-btn">🔊 Read Question</button>
+                    <button id="auto-speak-btn" class="control-btn">🔊 Auto Read: ON</button>
+                    <button id="view-question-btn" class="control-btn">👁️ View Full Question</button>
+                </div>
+                
+                <div class="status-bar">
+                    <span id="part-indicator">Part 1: Introduction</span>
+                </div>
+                
+                <div class="progress-bar">
+                    <div id="progress" class="progress" style="width: 0%"></div>
+                </div>
+                
+                <div id="question-display" class="question-box">
+                    <h2 id="question-title">Part 1: Introduction</h2>
+                    <div id="question-content"></div>
+                </div>
+                
+                <textarea id="response-box" placeholder="Type your response here..."></textarea>
+                
+                <div class="timer">
+                    Time: <span id="timer">00:00</span>
+                </div>
+                
+                <button id="next-btn" class="btn btn-block">Next Question</button>
+            </div>
+        </div>
+        
+        <div id="completion-screen" class="card hidden">
+            <div class="completion">
+                <h2>🎉 Test Completed!</h2>
+                <p>Congratulations on completing the IELTS speaking mock test!</p>
+                <p>Test duration: <strong id="exam-duration">00:00</strong></p>
+                <p>Your responses have been saved. You can review them anytime.</p>
+                
+                <div class="btn-group">
+                    <button id="review-btn" class="btn">Review Responses</button>
+                    <button id="restart-btn" class="btn btn-success">Start New Test</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="topics-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h2>IELTS Speaking Question Bank</h2>
+            <div id="topics-list" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+    
+    <div id="stats-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h2>Test History</h2>
+            <div id="stats-list" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+    
+    <div id="question-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h2 id="modal-question-title">Full Question</h2>
+            <div id="modal-question-content" style="margin-top: 20px; font-size: 1.1rem;"></div>
+        </div>
+    </div>
+
+    <!-- Separate Question Bank Data -->
+    <script id="ielts-data" type="application/json">
+    {
+        "part1Topics": [
+            {
+                "topic": "Work",
+                "questions": [
+                    "What is your job?",
+                    "Why did you choose this career?",
+                    "What do you enjoy most about your work?",
+                    "How do you usually travel to work?",
+                    "Would you recommend your job to others?"
+                ]
+            },
+            {
+                "topic": "Study",
+                "questions": [
+                    "What subject are you studying?",
+                    "Why did you choose this field of study?",
+                    "What do you find most interesting about your studies?",
+                    "How do you usually prepare for exams?",
+                    "What career are you planning after graduation?"
+                ]
+            },
+            {
+                "topic": "Hometown",
+                "questions": [
+                    "Where is your hometown?",
+                    "What is special about your hometown?",
+                    "How has your hometown changed in recent years?",
+                    "What do you like most about your hometown?",
+                    "Would you recommend your hometown to tourists?"
+                ]
+            },
+            {
+                "topic": "Home",
+                "questions": [
+                    "Do you live in a house or an apartment?",
+                    "Which room do you spend the most time in?",
+                    "What would you change about your home?",
+                    "How is your home decorated?",
+                    "Do you prefer living in a city or countryside?"
+                ]
+            },
+            {
+                "topic": "Music",
+                "questions": [
+                    "Do you enjoy listening to music?",
+                    "What types of music do you prefer?",
+                    "How has your music taste changed over time?",
+                    "Do you play any musical instruments?",
+                    "What role does music play in your life?"
+                ]
+            }
+        ],
+        "part2Topics": [
+            {
+                "id": 1,
+                "topic": "Describe a polluted place you have visited",
+                "content": "You should say:\n- where this place is\n- when you visited it\n- what kind of pollution you observed\nand explain how you felt about this place."
+            },
+            {
+                "id": 2,
+                "topic": "Describe a time when you helped someone",
+                "content": "You should say:\n- who you helped\n- how you helped them\n- why you decided to help\nand explain how you felt after helping."
+            },
+            {
+                "id": 3,
+                "topic": "Describe a book that had a significant impact on you",
+                "content": "You should say:\n- what the book is\n- when you read it\n- what the book is about\nand explain why it influenced you so much."
+            },
+            {
+                "id": 4,
+                "topic": "Describe an interesting conversation you had",
+                "content": "You should say:\n- who you had the conversation with\n- what the conversation was about\n- why it was interesting\nand explain how you felt after this conversation."
+            },
+            {
+                "id": 5,
+                "topic": "Describe a technological device you find useful",
+                "content": "You should say:\n- what the device is\n- how you use it\n- how long you have owned it\nand explain why you find it useful."
+            }
+        ],
+        "part3Topics": {
+            "1": [
+                "What are the most serious pollution problems in your country?",
+                "What can individuals do to reduce environmental pollution?",
+                "Should governments take primary responsibility for reducing pollution? Why?",
+                "How does pollution affect tourism in your country?",
+                "What measures should be taken to educate people about pollution?"
+            ],
+            "2": [
+                "How important is helping others in modern society?",
+                "What types of people need help most in your country?",
+                "How can schools teach children the value of helping others?",
+                "Do you think people are less willing to help strangers today?",
+                "What are some effective ways to encourage community service?"
+            ],
+            "3": [
+                "How have reading habits changed in recent years?",
+                "What are the benefits of reading books compared to other media?",
+                "Do you think printed books will eventually disappear? Why?",
+                "How can parents encourage children to read more?",
+                "What role should schools play in developing reading habits?"
+            ],
+            "4": [
+                "What makes a conversation interesting?",
+                "How has technology changed the way people communicate?",
+                "Do you think face-to-face conversation is becoming less common?",
+                "How can people improve their conversation skills?",
+                "What role does conversation play in building relationships?"
+            ],
+            "5": [
+                "What are the most significant technological changes in the past decade?",
+                "What are the advantages and disadvantages of new technologies?",
+                "Does technology always improve people's lives?",
+                "How should society manage the challenges brought by new technologies?",
+                "What ethical concerns arise from technological advancement?"
+            ]
+        }
+    }
+    </script>
+
+    <script>
+        // Load question bank from JSON
+        const ieltsData = JSON.parse(document.getElementById('ielts-data').textContent);
+        const part1Topics = ieltsData.part1Topics;
+        const part2Topics = ieltsData.part2Topics;
+        const part3Topics = ieltsData.part3Topics;
+
+        // Application state
+        let currentExam = null;
+        let startTime = null;
+        let timerInterval = null;
+        let autoSpeak = true;
+        let speechSynth = window.speechSynthesis;
+        let speechUtterance = null;
+        let examHistory = JSON.parse(localStorage.getItem('ieltsExamHistory')) || [];
+        
+        // DOM elements
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const examInterface = document.getElementById('exam-interface');
+        const completionScreen = document.getElementById('completion-screen');
+        const startExamBtn = document.getElementById('start-exam-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        const partIndicator = document.getElementById('part-indicator');
+        const questionTitle = document.getElementById('question-title');
+        const questionContent = document.getElementById('question-content');
+        const responseBox = document.getElementById('response-box');
+        const timerDisplay = document.getElementById('timer');
+        const examDuration = document.getElementById('exam-duration');
+        const progressBar = document.getElementById('progress');
+        const speakBtn = document.getElementById('speak-btn');
+        const autoSpeakBtn = document.getElementById('auto-speak-btn');
+        const viewQuestionBtn = document.getElementById('view-question-btn');
+        const viewTopicsBtn = document.getElementById('view-topics-btn');
+        const viewStatsBtn = document.getElementById('view-stats-btn');
+        
+        // Modal elements
+        const topicsModal = document.getElementById('topics-modal');
+        const statsModal = document.getElementById('stats-modal');
+        const questionModal = document.getElementById('question-modal');
+        const topicsList = document.getElementById('topics-list');
+        const statsList = document.getElementById('stats-list');
+        const modalQuestionTitle = document.getElementById('modal-question-title');
+        const modalQuestionContent = document.getElementById('modal-question-content');
+        const closeModals = document.querySelectorAll('.close-modal');
+
+        // Start new exam
+        function startNewExam() {
+            // Reset state
+            currentExam = {
+                part1: {
+                    topic: null,
+                    questions: [],
+                    currentQuestion: 0
+                },
+                part2: {
+                    topic: null,
+                    content: null,
+                    completed: false
+                },
+                part3: {
+                    questions: [],
+                    currentQuestion: 0
+                },
+                currentPart: 1,
+                completed: false,
+                responses: []
+            };
+            
+            // Randomly select questions
+            const part1 = part1Topics[Math.floor(Math.random() * part1Topics.length)];
+            const part2 = part2Topics[Math.floor(Math.random() * part2Topics.length)];
+            const part3 = part3Topics[part2.id];
+            
+            currentExam.part1.topic = part1.topic;
+            currentExam.part1.questions = [...part1.questions];
+            
+            currentExam.part2.topic = part2.topic;
+            currentExam.part2.content = part2.content;
+            
+            currentExam.part3.questions = [...part3];
+            
+            // Start timer
+            startTime = new Date();
+            timerInterval = setInterval(updateTimer, 1000);
+            
+            // Show exam interface
+            welcomeScreen.classList.add('hidden');
+            examInterface.classList.remove('hidden');
+            completionScreen.classList.add('hidden');
+            
+            // Update UI
+            updateExamUI();
+        }
+        
+        // Update exam UI
+        function updateExamUI() {
+            const part = currentExam.currentPart;
+            
+            // Update progress bar
+            updateProgressBar();
+            
+            if (part === 1) {
+                partIndicator.textContent = `Part 1: ${currentExam.part1.topic}`;
+                const qIdx = currentExam.part1.currentQuestion;
+                const total = currentExam.part1.questions.length;
+                
+                questionTitle.textContent = `Part 1: ${currentExam.part1.topic}`;
+                questionContent.innerHTML = `<p><strong>Question ${qIdx + 1}/${total}:</strong> ${currentExam.part1.questions[qIdx]}</p>`;
+                
+                nextBtn.textContent = qIdx < total - 1 ? "Next Question" : "End Part 1";
+                
+                // Auto-read question (Part 1)
+                if (autoSpeak) {
+                    speakText(currentExam.part1.questions[qIdx]);
+                }
+            }
+            else if (part === 2) {
+                partIndicator.textContent = `Part 2: Individual Long Turn`;
+                questionTitle.textContent = `Part 2: Individual Long Turn`;
+                questionContent.innerHTML = `<p><strong>${currentExam.part2.topic}</strong></p><p>${currentExam.part2.content.replace(/\n/g, '<br>')}</p>`;
+                nextBtn.textContent = "End Part 2";
+            }
+            else if (part === 3) {
+                partIndicator.textContent = `Part 3: Two-way Discussion`;
+                const qIdx = currentExam.part3.currentQuestion;
+                const total = currentExam.part3.questions.length;
+                
+                questionTitle.textContent = `Part 3: Two-way Discussion`;
+                questionContent.innerHTML = `<p><strong>Question ${qIdx + 1}/${total}:</strong> ${currentExam.part3.questions[qIdx]}</p>`;
+                
+                nextBtn.textContent = qIdx < total - 1 ? "Next Question" : "Finish Test";
+                
+                // Auto-read question (Part 3)
+                if (autoSpeak) {
+                    speakText(currentExam.part3.questions[qIdx]);
+                }
+            }
+            
+            // Clear response box
+            responseBox.value = "";
+        }
+        
+        // Update progress bar
+        function updateProgressBar() {
+            const part = currentExam.currentPart;
+            let progress = 0;
+            
+            if (part === 1) {
+                const qIdx = currentExam.part1.currentQuestion;
+                const total = currentExam.part1.questions.length;
+                progress = (qIdx / total) * 33;
+            }
+            else if (part === 2) {
+                progress = 33 + 33;
+            }
+            else if (part === 3) {
+                const qIdx = currentExam.part3.currentQuestion;
+                const total = currentExam.part3.questions.length;
+                progress = 66 + (qIdx / total) * 34;
+            }
+            
+            progressBar.style.width = `${progress}%`;
+        }
+        
+        // Update timer
+        function updateTimer() {
+            const now = new Date();
+            const diff = Math.floor((now - startTime) / 1000);
+            const minutes = Math.floor(diff / 60).toString().padStart(2, '0');
+            const seconds = (diff % 60).toString().padStart(2, '0');
+            timerDisplay.textContent = `${minutes}:${seconds}`;
+        }
+        
+        // Next question
+        function nextQuestion() {
+            // Save current response
+            saveCurrentResponse();
+            
+            const part = currentExam.currentPart;
+            
+            if (part === 1) {
+                if (currentExam.part1.currentQuestion < currentExam.part1.questions.length - 1) {
+                    currentExam.part1.currentQuestion++;
+                } else {
+                    currentExam.currentPart = 2;
+                }
+            }
+            else if (part === 2) {
+                currentExam.currentPart = 3;
+            }
+            else if (part === 3) {
+                if (currentExam.part3.currentQuestion < currentExam.part3.questions.length - 1) {
+                    currentExam.part3.currentQuestion++;
+                } else {
+                    finishExam();
+                    return;
+                }
+            }
+            
+            updateExamUI();
+        }
+        
+        // Save current response
+        function saveCurrentResponse() {
+            const part = currentExam.currentPart;
+            let question, response;
+            
+            if (part === 1) {
+                const qIdx = currentExam.part1.currentQuestion;
+                question = currentExam.part1.questions[qIdx];
+                response = responseBox.value;
+            }
+            else if (part === 2) {
+                question = currentExam.part2.topic;
+                response = responseBox.value;
+            }
+            else if (part === 3) {
+                const qIdx = currentExam.part3.currentQuestion;
+                question = currentExam.part3.questions[qIdx];
+                response = responseBox.value;
+            }
+            
+            if (question && response) {
+                currentExam.responses.push({
+                    part: part,
+                    question: question,
+                    response: response
+                });
+            }
+        }
+        
+        // Finish exam
+        function finishExam() {
+            // Stop timer
+            clearInterval(timerInterval);
+            
+            // Save exam record
+            const endTime = new Date();
+            const duration = Math.floor((endTime - startTime) / 1000);
+            const minutes = Math.floor(duration / 60).toString().padStart(2, '0');
+            const seconds = (duration % 60).toString().padStart(2, '0');
+            
+            const examRecord = {
+                date: new Date().toLocaleString(),
+                duration: `${minutes}:${seconds}`,
+                responses: currentExam.responses
+            };
+            
+            examHistory.unshift(examRecord);
+            localStorage.setItem('ieltsExamHistory', JSON.stringify(examHistory));
+            
+            // Show completion screen
+            examInterface.classList.add('hidden');
+            completionScreen.classList.remove('hidden');
+            examDuration.textContent = `${minutes} minutes ${seconds} seconds`;
+        }
+        
+        // Text-to-speech
+        function speakText(text) {
+            if (speechSynth.speaking) {
+                speechSynth.cancel();
+            }
+            
+            speechUtterance = new SpeechSynthesisUtterance(text);
+            speechUtterance.lang = 'en-US';
+            speechUtterance.rate = 1.0;
+            
+            // Try to use English voice
+            const voices = speechSynth.getVoices();
+            const englishVoice = voices.find(voice => voice.lang.includes('en'));
+            
+            if (englishVoice) {
+                speechUtterance.voice = englishVoice;
+            }
+            
+            speechSynth.speak(speechUtterance);
+        }
+        
+        // Toggle auto-speak
+        function toggleAutoSpeak() {
+            autoSpeak = !autoSpeak;
+            autoSpeakBtn.textContent = `🔊 Auto Read: ${autoSpeak ? 'ON' : 'OFF'}`;
+        }
+        
+        // Show full question
+        function showFullQuestion() {
+            const part = currentExam.currentPart;
+            let title, content;
+            
+            if (part === 1) {
+                const qIdx = currentExam.part1.currentQuestion;
+                title = `Part 1: ${currentExam.part1.topic}`;
+                content = `<p><strong>Question:</strong> ${currentExam.part1.questions[qIdx]}</p>`;
+            }
+            else if (part === 2) {
+                title = `Part 2: ${currentExam.part2.topic}`;
+                content = `<p>${currentExam.part2.content.replace(/\n/g, '<br>')}</p>`;
+            }
+            else if (part === 3) {
+                const qIdx = currentExam.part3.currentQuestion;
+                title = `Part 3: Two-way Discussion`;
+                content = `<p><strong>Question:</strong> ${currentExam.part3.questions[qIdx]}</p>`;
+            }
+            
+            modalQuestionTitle.textContent = title;
+            modalQuestionContent.innerHTML = content;
+            questionModal.classList.add('active');
+        }
+        
+        // Show question bank
+        function showTopics() {
+            let html = '<h3>Part 1 Topics</h3>';
+            
+            part1Topics.forEach(topic => {
+                html += `<div class="topic-card">`;
+                html += `<h4>${topic.topic}</h4>`;
+                html += '<ul>';
+                topic.questions.forEach(question => {
+                    html += `<li>${question}</li>`;
+                });
+                html += '</ul></div>';
+            });
+            
+            html += '<h3 style="margin-top: 25px;">Part 2 Topics</h3>';
+            
+            part2Topics.forEach(topic => {
+                html += `<div class="topic-card">`;
+                html += `<h4>${topic.topic}</h4>`;
+                html += `<p style="white-space: pre-line;">${topic.content}</p>`;
+                html += '</div>';
+            });
+            
+            html += '<h3 style="margin-top: 25px;">Part 3 Topics</h3>';
+            
+            Object.entries(part3Topics).forEach(([key, questions]) => {
+                const part2Topic = part2Topics.find(t => t.id == key).topic;
+                html += `<div class="topic-card">`;
+                html += `<h4>Part 2 Topic: ${part2Topic}</h4>`;
+                html += '<ul>';
+                questions.forEach(question => {
+                    html += `<li>${question}</li>`;
+                });
+                html += '</ul></div>';
+            });
+            
+            topicsList.innerHTML = html;
+            topicsModal.classList.add('active');
+        }
+        
+        // Show history records
+        function showStats() {
+            if (examHistory.length === 0) {
+                statsList.innerHTML = '<p>No test records found</p>';
+            } else {
+                let html = '';
+                examHistory.forEach((record, index) => {
+                    html += `<div style="margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee;">`;
+                    html += `<h4>Test #${index + 1} - ${record.date}</h4>`;
+                    html += `<p>Duration: ${record.duration}</p>`;
+                    
+                    // Show preview of first two responses
+                    if (record.responses.length > 0) {
+                        html += '<p><strong>Response Preview:</strong></p>';
+                        const previewResponses = record.responses.slice(0, 2);
+                        previewResponses.forEach((resp, i) => {
+                            html += `<p><strong>Question ${i + 1}:</strong> ${resp.question.substring(0, 50)}${resp.question.length > 50 ? '...' : ''}</p>`;
+                        });
+                    }
+                    
+                    html += '</div>';
+                });
+                statsList.innerHTML = html;
+            }
+            statsModal.classList.add('active');
+        }
+        
+        // Event listeners
+        startExamBtn.addEventListener('click', startNewExam);
+        nextBtn.addEventListener('click', nextQuestion);
+        restartBtn.addEventListener('click', startNewExam);
+        speakBtn.addEventListener('click', () => {
+            const part = currentExam.currentPart;
+            let text = '';
+            
+            if (part === 1) {
+                const qIdx = currentExam.part1.currentQuestion;
+                text = currentExam.part1.questions[qIdx];
+            } else if (part === 3) {
+                const qIdx = currentExam.part3.currentQuestion;
+                text = currentExam.part3.questions[qIdx];
+            }
+            
+            if (text) {
+                speakText(text);
+            }
+        });
+        autoSpeakBtn.addEventListener('click', toggleAutoSpeak);
+        viewQuestionBtn.addEventListener('click', showFullQuestion);
+        viewTopicsBtn.addEventListener('click', showTopics);
+        viewStatsBtn.addEventListener('click', showStats);
+        
+        // Response box - Enter to submit
+        responseBox.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                nextQuestion();
+            }
+        });
+        
+        // Close modals
+        closeModals.forEach(btn => {
+            btn.addEventListener('click', () => {
+                topicsModal.classList.remove('active');
+                statsModal.classList.remove('active');
+                questionModal.classList.remove('active');
+            });
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === topicsModal) topicsModal.classList.remove('active');
+            if (e.target === statsModal) statsModal.classList.remove('active');
+            if (e.target === questionModal) questionModal.classList.remove('active');
+        });
+        
+        // Initialize speech synthesis
+        if (!speechSynth) {
+            document.getElementById('speak-btn').disabled = true;
+            document.getElementById('auto-speak-btn').disabled = true;
+            document.getElementById('auto-speak-btn').textContent = "🔊 Speech not supported";
+        }
+    </script>
+</body>
+</html>
